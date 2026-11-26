@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Révisions SCM — FERRANDI</title>
+<style>
+:root{--bg:#fbf8f3;--fg:#1f1d1a;--mut:#6b655c;--card:#fff;--bd:#e3dccf;--ac:#b4472d;--ok:#e6f4ea;--ko:#fde8e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171513;--fg:#f1ece4;--mut:#a39b8e;--card:#221f1c;--bd:#38332d;--ac:#e07a5f;--ok:#173323;--ko:#3a1c1a}}
+:root[data-theme="dark"]{--bg:#171513;--fg:#f1ece4;--mut:#a39b8e;--card:#221f1c;--bd:#38332d;--ac:#e07a5f;--ok:#173323;--ko:#3a1c1a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:680px;margin:0 auto;padding:16px}
+h1{font:600 22px Georgia,serif;margin:4px 0 12px}h2{font-size:18px;margin:0 0 12px;line-height:1.35}
+.mut{color:var(--mut);font-size:14px}
+#nav,.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;cursor:pointer}
+button.on,.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;margin-bottom:8px}
+.opt.ok{background:var(--ok);border-color:#2f7d4f}.opt.ko{background:var(--ko);border-color:#b42318}
+.bar{height:6px;background:var(--bd);border-radius:3px;margin:6px 0 12px}.bar i{display:block;height:100%;background:var(--ac);border-radius:3px}
+.fc{min-height:190px;display:flex;flex-direction:column;justify-content:center;text-align:center;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;cursor:pointer;font-size:18px;margin:10px 0}
+.fc small{color:var(--mut);margin-bottom:8px}
+.row{display:flex;gap:8px;justify-content:center}
+input{width:100%;box-sizing:border-box;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--fg);margin-bottom:10px}
+code{display:block;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px;margin:6px 0;font-size:15px;overflow-x:auto}
+</style></head><body><div class="w"><h1>Révisions SCM · FERRANDI</h1><div id="nav"></div><div id="main"></div></div>
+<script>
+const Q=[[
+["Linge livré avec 4 h de retard, chambres non prêtes à 14 h : que illustre cette situation ?","La disponibilité du service dépend de la coordination entre ressources, prestataires et opérations internes",["La qualité dépend uniquement des équipes en contact","Un retard fournisseur n’affecte que les achats","Le planning des chambres est indépendant des livraisons"],"Que faut-il réunir pour qu’une chambre soit prête ?",""],
+["Trois élevages équivalents et un stock de sécurité limité : quel levier du SCM ?","Multi-sourcing + stock de sécurité",["Intégration verticale","Fournisseur exclusif","Standardisation de la carte"],"Repérez les deux dispositifs du restaurant.",""],
+["Quelle initiative est cohérente avec une supply chain responsable ?","Mesurer les pertes alimentaires et adapter la production à la demande",["Multiplier les livraisons urgentes de petits volumes sans alternative","Supprimer l’évaluation des fournisseurs","Jeter les surplus sans les mesurer"],"Cherchez l’action qui réduit gaspillage et impact.",""],
+["Hôtel de charme : réception saturée le week-end, chambres vides en semaine. Pourquoi la capacité est-elle cruciale ?","Une nuitée non vendue ne peut pas être stockée",["Les prestations se stockent plusieurs semaines","Une chambre vide se revend deux fois le lendemain","Seuls les biens physiques varient"],"Une nuitée invendue peut-elle être gardée pour plus tard ?",""],
+["Allergie enregistrée mais non transmise à la cuisine : quelle composante du bouquet de services est défaillante ?","L’information de service",["Les biens facilitants","Les installations support","Les services implicites"],"Cherchez la défaillance initiale, pas ses conséquences.",""],
+["Plat parfait, mais salle bruyante, éclairage désagréable, nappe tachée : quelle dimension est en cause ?","Le servicescape (environnement de service)",["L’offre de service (la recette)","Le système de délivrance","La politique d’approvisionnement"],"Le plat et le service sont bons : que reste-t-il ?",""],
+["Quelle priorité découle d’une qualité de service construite en temps réel ?","Prévenir les défaillances, préparer les équipes, suivre la qualité pendant le service",["Stocker des plats dressés de remplacement","Reporter les contrôles après le départ du client","Appliquer « produire, stocker, contrôler, vendre »"],"Quand se construit la qualité du service en salle ?",""],
+["Caisses réutilisables reprises par le boulanger, invendus donnés à une association : quels flux ?","Flux de retour des emballages et redistribution des invendus",["Deux flux financiers","Deux flux d’information","Deux flux du fournisseur vers l’hôtel"],"Dans quel sens circulent les caisses ?",""],
+["Le chef pâtissier demande du chocolat aux achats, qui doivent approuver : quel cycle ?","Demande d’achat et planification, entre opérations internes et achats",["Commande du client","Réapprovisionnement salle ↔ coulisses","Commande entre achats et fournisseurs"],"Qui échange ici : deux fonctions internes ?",""],
+["120 desserts chocolat et 80 aux fruits dressés avant les choix des invités : quelle logique ?","Poussée : risque d’écart avec les choix réels",["Tirée : fabriqué après confirmation","Suppression de l’incertitude","Sans effet sur le SCM"],"Les quantités sont-elles fixées avant ou après les choix ?",""],
+["Quelle mesure agit sur la capacité de service non stockable (chambres vides en semaine) ?","Proposer des offres de séjour en semaine",["Renforcer les contrôles de température des framboises","Réduire les commandes de fruits rouges","Raccourcir la conservation des denrées"],"Distinguez capacité de service et denrées périssables.",""],
+["Menu à 120 €, valeur client 160 €, coûts 38 + 6 + 42 + 5 + 9. Surplus total de la chaîne ?","60 €",["20 €","40 €","120 €"],"Surplus = valeur client − coût total.","160 − 100 = 60"],
+["Valeur 160 €, coût 100 €. A1 : coût −8 € mais valeur 145 €. A2 : gaspillage 9 € → 3 €. Laquelle augmente le surplus ?","A2 : 66 € contre 53 €",["A1 : 8 € d’économie","Les deux","Aucune"],"Recalculez le surplus après chaque action.","A1 : 145 − 92 = 53 ; A2 : 160 − 94 = 66"],
+["Quelle association avec la chaîne de valeur de Porter est correcte ?","Contrôle de température et traçabilité à la réception → logistique interne",["Contrat annuel avec un mareyeur → logistique interne","Envoi des plats cuisine → salle → approvisionnements","Logiciel de réservation → gestion des ressources humaines"],"Repérez l’activité de réception des intrants.",""],
+["Deuxième mareyeur, stock de sécurité limité, menus de substitution : quel objectif ?","Résilience des approvisionnements et continuité du service",["Réduire tous les coûts immédiatement","Supprimer la traçabilité","Accroître la visibilité commerciale"],"Ces mesures visent-elles le coût ou la continuité ?",""]
+],[
+["Livraison 5 h 30, mise en place 5 h 45, buffet 7 h : quelle étape du cycle de planification ?","Ordonnancement",["Prévision de la demande","Planification des ressources","Retour d’information"],"Les quantités sont connues : on coordonne l’exécution.",""],
+["Laquelle relève d’une demande indépendante ?","Les couverts attendus au restaurant samedi soir",["La farine des pâtisseries du buffet","Les serviettes des chambres occupées","Le beurre d’une pâte sucrée"],"Elle vient du marché : elle se prévoit, elle ne se calcule pas.",""],
+["En mars, renforcer l’offre de la mer pour juillet, louer une chambre froide, recruter des saisonniers : quel niveau ?","Tactique (saison / mois)",["Stratégique (1 à 5 ans)","Opérationnel (semaine / jours)","Exécution en temps réel"],"Quel est l’horizon de la décision ?",""],
+["Quand la date du service approche, comment évoluent information, engagements et flexibilité ?","Information plus précise, engagements en hausse, flexibilité en baisse",["Information moins précise, flexibilité en hausse","Information identique, flexibilité en hausse","Engagements en baisse"],"Pensez à ce qui est déjà commandé.",""],
+["48 h avant un gala de 1 000 convives, tempête annoncée, cuisine intérieure limitée à 350 couverts. Vrai problème ?","Un plan pas assez adaptable",["Une prévision météo fausse","Une tempête imprévisible","Trop d’invités"],"Distinguez l’événement, l’information et la capacité de réaction.",""],
+["Panne du four mixte la veille d’un banquet : source d’incertitude ?","De processus",["De la demande","D’approvisionnement","Environnementale"],"Où se produit la panne : chez le client, le fournisseur, vos opérations ?",""],
+["Orage rare mais très coûteux pour un traiteur en plein air : levier adapté ?","Clauses de force majeure et frais de réservation de capacité",["Stock de sécurité de boissons","Personnel polyvalent","Lots plus importants"],"Rare mais coûteux : absorber ou transférer le risque ?",""],
+["Quand μ + z × σ est déjà calculé, que couvre le stock de sécurité de 90 L d’eau ?","Les aléas d’approvisionnement et de manipulation",["Une hausse imprévue d’invités","Le prochain événement","Les invendus"],"L’incertitude sur les invités est déjà intégrée.",""],
+["Variance des ventes 80, variance des commandes 200 : ratio de bullwhip ?","2,5 : commandes plus variables que la demande",["0,4 : moins variables","120","2,5 : elles atténuent la variabilité"],"Var(commandes) ÷ Var(demande).","200 ÷ 80 = 2,5"],
+["Quelle mesure réduit l’effet coup de fouet ?","Tous les acteurs travaillent sur la même prévision actualisée",["Chacun ajoute sa marge de sécurité","Lots plus gros et moins fréquents","Tout commander très tôt"],"Partager l’information plutôt qu’empiler les protections.",""],
+["Quel coût résulte d’un surdimensionnement ?","Gaspillage et élimination des produits périssables",["Achats d’urgence plus chers","Heures supplémentaires","Surclassement compensatoire"],"Le surdimensionnement laisse des ressources inutilisées.",""],
+["250 chambres, 2 clients, 60 % au petit-déjeuner, intervalle ± 5 % : borne haute ?","315 couverts",["300 couverts","285 couverts","330 couverts"],"Calculez d’abord la prévision centrale.","250 × 2 × 60 % = 300 ; × 1,05 = 315"],
+["90 petits-déjeuners chauds, 2 œufs chacun, rendement 95 % : œufs à prévoir ?","190 œufs",["180 œufs","189 œufs","198 œufs"],"On divise par le rendement, puis on arrondit au supérieur.","180 ÷ 0,95 = 189,5 → 190"],
+["60 tartelettes : 1 fond par tartelette, 40 g de farine par fond. Farine nécessaire ?","2,4 kg",["1,2 kg","2,7 kg","4 kg"],"Explosez la nomenclature niveau par niveau.","60 fonds × 40 g"],
+["BB 24 kg, stock de sécurité 2 kg, stock 3,5 kg, réception 5 kg : besoin net ?","17,5 kg",["24 kg","13,5 kg","22,5 kg"],"BN = BB + stock de sécurité − stock − réceptions.","24 + 2 − 3,5 − 5"],
+["μ = 600, σ = 25, niveau de service 95 % (z = 1,65) : couverts de planification ?","642",["625","641","659"],"μ + z × σ, arrondi au supérieur.","600 + 41,25 → 642"],
+["Brunch : pic de 150 clients/h, 40 clients/h par station. Stations nécessaires ?","4 stations",["3 stations","3,75 stations","5 stations"],"Arrondi à l’entier supérieur.","150 ÷ 40 = 3,75 → 4"],
+["Variances : ventes 120, commandes resto 300, commandes grossiste 810. Amplification globale ?","6,75",["2,5","2,7","690"],"Les ratios de chaque maillon se multiplient.","2,5 × 2,7"],
+["Matcha : 1 000 kits commandés pour 800 vendus, 4,20 € le kit. Coût du gaspillage ?","840 €",["200 €","1 000 €","4 200 €"],"Combien de kits périmés ?","200 × 4,20"],
+["Bar : 60 kg livrés, 160 g net par portion, rendement 80 %. Portions de poisson possibles ?","300 portions",["375 portions","320 portions","480 portions"],"Portions = quantité × rendement ÷ grammage net.","60 × 0,80 ÷ 0,160"],
+["Haricots : 200 couverts × 100 g net, perte de 12 %. Besoin brut acheté ?","22,73 kg",["22,40 kg","20 kg","17,60 kg"],"Rendement = 1 − perte ; on divise, on n’ajoute pas 12 %.","20 ÷ 0,88"],
+["Gigot : 60 kg entiers nécessaires, stock 8 kg, réception 12 kg, cartons de 7,5 kg. Cartons à commander ?","6 cartons",["5 cartons","8 cartons","4 cartons"],"Calculez le besoin net puis arrondissez au conditionnement.","BN 40 kg ÷ 7,5 = 5,33 → 6"],
+["Truffe : BN 205,6 g, MOQ 500 g. Riz : BB 5,6 kg, stock de sécurité 1, stock 9, réception 2. Commandes ?","Truffe 500 g ; riz : rien",["Truffe 250 g ; riz 4,4 kg","Truffe 205,6 g ; riz 5 kg","Truffe 355,6 g ; riz 1 kg"],"La MOQ s’impose ; un besoin net ne descend pas sous zéro.","max(0 ; 5,6 + 1 − 9 − 2) = 0"],
+["Sauce : 9 L, soit 7,2 L de jus ; 0,45 L de jus par kg d’oranges, stock 3 kg, cagettes de 5 kg. Cagettes ?","3 cagettes",["2 cagettes","4 cagettes","5 cagettes"],"Remontez du jus aux oranges, puis soustrayez le stock.","7,2 ÷ 0,45 = 16 ; BN 13 → 2,6 → 3"],
+["Saumon fumé du dimanche : BB 18 kg, reste de samedi 2,5 kg, plaques de 2 kg. Plaques à commander ?","8 plaques",["7 plaques","9 plaques","10 plaques"],"Le stock non utilisé se reporte.","BN 15,5 ÷ 2 = 7,75 → 8"],
+["Dorade : 330 portions de 160 g, rendement 40 %, stock 10 kg, caisses de 6 kg. Caisses ?","21 caisses",["20 caisses","22 caisses","55 caisses"],"BB puis BN puis conditionnement.","BB 132 ; BN 122 ÷ 6 = 20,33 → 21"],
+["Séminaire, confirmation client mardi 18 h (J-4). Quels articles sont engagés avant cette confirmation ?","Vin effervescent et filet de veau",["Poisson et desserts","Tous les articles","Aucun"],"Date de commande = livraison − délai.",""],
+["À J-3, la probabilité de tempête atteint 70 % (seuil 60 %). Réponse planifiée ?","Activer le plan de contingence",["Activer les options posées à J-7","Réduire les engagements (scénario bas)","Maintenir le plan de référence"],"Le seuil de déclenchement est dépassé.",""],
+["Une grève des transports réduit les arrivées de clients : quelle source d’incertitude ?","Environnementale",["De la demande","De processus","D’approvisionnement"],"Événement externe à l’hôtel et à ses fournisseurs.",""],
+["Une brigade polyvalente cuisine/service : quel levier ?","Flexibilité",["Tampon","Contrat","Prévision"],"S’adapter plutôt que stocker.",""]
+],[
+["Linge : A = 1,20 + 0,15 + 0,10 + 0,05 ; B = 1,35 + 0 + 0,02 + 0,03 (€/kg). Meilleur TCO ?","B : 1,40 €/kg",["A : 1,50 €/kg","B : 1,35 €/kg","A : 1,20 €/kg"],"Additionnez prix et coûts annexes.","A = 1,50 ; B = 1,40"],
+["Rupture d’œufs bio, demande d’achat d’urgence, réception, facture : quelle phase ?","Opérationnelle P2P",["Stratégique S2C","Analyse de marché RFI","Définition des spécifications"],"Cycle court de la demande d’achat au paiement.",""],
+["Quel est un coût caché d’un fournisseur à bas prix ?","Achats d’urgence dus aux retards de livraison",["Dépréciation comptable des équipements","Prix d’achat unitaire plus bas","Durée du contrat-cadre"],"Dépenses indirectes : retards, surstock, non-conformités.",""],
+["Produits d’accueil d’un hôtel de luxe : quelle stratégie ?","Qualité, constance et image de marque, même avec un TCO unitaire plus élevé",["Prix le plus bas","Seulement les délais","Centrale industrielle d’entrée de gamme"],"Impact direct sur l’expérience client.",""],
+["Quel livrable à l’étape 1 du sourcing ?","Base de référence chiffrée : coûts, volumes, concentration des dépenses",["Évaluation comparative des offres d’un RFP","Contrat-cadre signé","Plan de paiement des factures"],"Travaux internes avant toute consultation du marché.",""],
+["Menus changeants : pourquoi choisir les Potagers de Saison (+10 %, livraison 24 h) ?","Flexibilité opérationnelle pour adapter les achats et éviter le gaspillage",["Économies d’échelle","Moins de stockage à froid","Application stricte du P2P"],"Effet des contraintes de commande sur une carte changeante.",""],
+["Pourquoi externaliser la blanchisserie industrielle ?","Se concentrer sur le cœur de métier et profiter d’un spécialiste",["Supprimer tout contrôle qualité","Supprimer tout risque de défaillance","Augmenter les stocks de linge"],"Spécialisation et réallocation des ressources.",""],
+["Sourcing des fournitures et équipements d’exploitation (OS&E) : objectifs prioritaires ?","Continuité opérationnelle et standardisation des articles",["Ultra-fraîcheur et rotation quotidienne","Investissements amortis sur 15 ans","Contrats de maintenance sur les utilités"],"Pensez à vaisselle et uniformes renouvelés régulièrement.",""],
+["Blanchisserie : 120 chambres, 80 % d’occupation, 2,5 kg par chambre et par jour. Économie annuelle de B (1,40 contre 1,50 €/kg) ?","8 760 €",["131 400 €","122 640 €","7 300 €"],"Linge annuel × écart de TCO.","87 600 kg × 0,10"],
+["Vestes : TCO A = 38 €, TCO B = 34,20 €. Conclusion pour 300 vestes ?","B : économie de 1 140 € malgré un prix d’achat plus élevé",["A : plus cher de 1 140 €","B : surcoût de 1 140 €","A : prix d’achat plus bas, donc meilleur"],"Comparez les TCO, pas les prix affichés.","3,80 € × 300"],
+["Saumon entier 14 €/kg à 65 % de rendement contre filets à 23 €/kg à 100 %. Meilleur choix coût matière ?","Entier : 21,54 €/kg utilisable, moins cher que 23 €",["Entier : 14 €/kg, très inférieur","Filets : rendement 100 %, donc moins chers","Entier : 9,10 €/kg utilisable"],"Coût d’achat total ÷ quantité utilisable.","700 ÷ 32,5"],
+["Fromage 500 kg : local A (4 750 €, 98 %) ou international B (4 650 €, 91 %). Meilleur choix ?","Local A : 9,69 €/kg utilisable contre 10,22 €",["International B : 7,80 €/kg affiché","B : 9,30 €/kg utilisable","Équivalents : 9,50 €/kg"],"Ramenez au kg réellement utilisable.","4 750 ÷ 490 ; 4 650 ÷ 455"],
+["Externalisation 196 000 € contre interne 203 700 €, puis tarif +5 % (1,48 → 1,554 €/kg, 120 000 kg). Conclusion ?","Externalisé 204 880 € : l’interne redevient moins cher de 1 180 €",["L’externalisation reste moins chère","Écart inchangé","Surcoût de 7 700 €"],"Analyse de sensibilité : nouveau coût = coût + Δ tarif × volume.","196 000 + 0,074 × 120 000"],
+["Jardins : interne 53 800 €. Externalisé 3 650 €/mois + 7 100 €, puis +8 %. Conclusion ?","Externalisé 54 404 € : l’interne devient préférable",["Externalisation toujours moins chère : 53 232 €","Les deux options coûtent 53 800 €","L’interne devient moins cher de 3 604 €"],"Recalculez le tarif mensuel puis l’annuel.","3 942 × 12 + 7 100"],
+["Évaluer les fournisseurs, auditer, sélectionner un meunier bio, négocier un contrat annuel : quel cycle ?","S2C (sourcing stratégique)",["P2P","RFI uniquement","Réception et contrôle"],"Évaluer, sélectionner, négocier, contractualiser.",""],
+["Moderniser le système de gestion des commandes en cuisine : quel parcours de consultation ?","RFI puis RFP",["RFI puis RFQ","RFQ seule","Commande directe"],"Besoin complexe : on explore, puis on demande des propositions.",""],
+["Linge de lit brodé sur mesure : dépense élevée, fort impact, peu de fournisseurs. Position Kraljic ?","Stratégique",["Leviers","Goulot d’étranglement","Non critique"],"Impact élevé et risque élevé.",""],
+["Bar livré à +5 °C, filets de 200–230 g, emballages abîmés, lot absent : décision ?","Isoler, documenter, informer le fournisseur, refuser tout ou partie",["Tout utiliser, la livraison est dans les délais","Accepter car le poids total est de 20 kg","Refuser seulement les emballages abîmés"],"Sécurité ou traçabilité non garanties : produits non utilisés.",""]
+]];
+const D=[
+["Supply chain (SCM)","Coordination des flux physiques, d’information et financiers, du fournisseur au client, pour délivrer le service au bon moment et au bon coût."],
+["Bouquet de services","Biens facilitants, installations support, information de service et services implicites/explicites."],
+["Servicescape","Environnement physique, sensoriel et matériel du service (bruit, lumière, propreté)."],
+["Capacité non stockable","Une nuitée ou une heure de service non vendue est perdue."],
+["Multi-sourcing","Plusieurs fournisseurs équivalents pour sécuriser la continuité."],
+["Résilience","Capacité à absorber un choc et à préserver la continuité du service."],
+["Logique poussée / tirée","Poussée : on produit sur prévision. Tirée : après la commande ou le choix du client."],
+["Surplus de la chaîne","Valeur client − coût total de la chaîne."],
+["Chaîne de valeur de Porter","Activités principales (logistique interne, opérations, logistique externe, marketing-vente, service) et de soutien. Contrôle à la réception = logistique interne."],
+["Prévision, planification, ordonnancement","Prévoir la demande, dimensionner les ressources, puis séquencer l’exécution."],
+["Demande indépendante / dépendante","Indépendante : vient du client, elle se prévoit. Dépendante : elle se calcule depuis un parent (fiche technique)."],
+["Niveaux de planification","Stratégique (1 à 5 ans), tactique (saison/mois), opérationnel (semaine/jours), exécution (jour/shift)."],
+["Approche de l’exécution","Information plus précise, engagements en hausse, flexibilité en baisse."],
+["4 sources d’incertitude","Demande, approvisionnement, processus (pannes, absences), environnement (météo, grève)."],
+["3 leviers face à l’incertitude","Tampons (stocks, temps de sécurité), flexibilité (polyvalence, menu fixe/libre), contrats (force majeure)."],
+["Stock de sécurité","Tampon contre les aléas d’approvisionnement et de manipulation."],
+["Couverts de planification","Moyenne + marge selon le niveau de service visé."],
+["Effet coup de fouet","Amplification de la variabilité des commandes en remontant la chaîne ; réduit par le partage d’information."],
+["Besoin brut / net","Brut : avant stocks, rendement inclus. Net : brut + stock de sécurité − stock − réceptions."],
+["Rendement","Part utilisable après perte ; rendement = 1 − taux de perte."],
+["MOQ","Quantité minimale de commande, parfois supérieure au besoin net."],
+["TCO","Prix d’achat + tous les coûts annexes (livraison, réclamations, administratif, urgences)."],
+["S2C / P2P","S2C : évaluer, sélectionner, négocier, contractualiser. P2P : de la demande d’achat au paiement."],
+["RFI / RFQ / RFP","Demande d’informations / de devis (besoin précis) / de proposition (besoin complexe)."],
+["Matrice de Kraljic","Impact × risque : non critiques, leviers, goulots d’étranglement, stratégiques."],
+["Faire ou faire-faire","Comparer le coût total, puis les critères non financiers (qualité, contrôle, dépendance)."],
+["Spécification d’achat","Critères précis, mesurables, vérifiables : base du refus à la réception."],
+["OS&E","Fournitures et équipements d’exploitation : continuité et standardisation."]];
+const F=[
+["Surplus de la chaîne","Valeur client − coût total","160 − 100 = 60 €"],
+["TCO unitaire","Prix + livraison + réclamations + administratif (+ urgences)","1,20 + 0,15 + 0,10 + 0,05 = 1,50 €/kg"],
+["Rendement","1 − taux de perte ; global = r1 × r2","0,75 × 0,80 = 0,60"],
+["Coût par kg utilisable","Coût d’achat total ÷ (quantité × rendement)","700 ÷ (50 × 0,65) = 21,54 €/kg"],
+["Prévision centrale","Chambres × clients × taux de prise ; ± x %","250 × 2 × 60 % = 300 ; 285 à 315"],
+["Besoin brut","Demande × quantité unitaire ÷ rendement","90 × 2 ÷ 0,95 = 189,5 → 190"],
+["Besoin net","BB + stock de sécurité − stock − réceptions (≥ 0)","24 + 2 − 3,5 − 5 = 17,5 kg"],
+["Quantité commandée","BN arrondi au conditionnement supérieur (ou MOQ)","17,5 ÷ 2 → 9 sachets = 18 kg"],
+["Couverts de planification","μ + z × σ (80 % : 0,84 · 90 % : 1,28 · 95 % : 1,65 · 97,5 % : 1,96 · 99 % : 2,33)","600 + 1,65 × 25 = 642"],
+["Ressources nécessaires","Charge ÷ capacité par ressource, arrondi au supérieur","150 ÷ 40 = 3,75 → 4"],
+["Bullwhip","Var(commandes) ÷ Var(demande) ; chaîne = produit des ratios","300 ÷ 120 = 2,5 ; 810 ÷ 120 = 6,75"],
+["Date de commande","Livraison − délai ; dimanche → samedi","Vendredi − 5 j → samedi"],
+["Portions possibles","Quantité × rendement ÷ grammage net","60 × 0,80 ÷ 0,160 = 300"],
+["Sensibilité","Nouveau coût = coût + Δ tarif × volume","196 000 + 0,074 × 120 000 = 204 880 €"]];
+const $=s=>document.querySelector(s),sh=a=>[...a].sort(()=>Math.random()-.5),T=["Fondamentaux","Planification","Sourcing","Flashcards","Définitions","Formules"],f=n=>String(n).replace(".",","),S=[];
+let tab=0,cf="all",ci=0,fl=0;
+function go(){$("#nav").innerHTML=T.map((t,i)=>`<button class="${i==tab?"on":""}" onclick="tab=${i};go()">${t}</button>`).join("");tab<3?quiz(tab):[cards,defs,forms][tab-3]()}
+function rs(k){S[k]=null;quiz(k)}
+function quiz(k){const m=$("#main"),L=Q[k],s=S[k]=S[k]||{O:sh(L.map((_,i)=>i)),qi:0,sc:0,miss:[],h:0,done:0};
+if(s.qi>=L.length){m.innerHTML=`<div class="card"><h2>Bilan : ${f(s.sc)} / ${L.length} points</h2><p>${s.sc>=L.length*.8?"Très solide !":s.sc>=L.length*.6?"Bien, à consolider.":"Relis les fiches puis recommence."}</p>${s.miss.length?"<p class=mut>À revoir :</p><ul>"+s.miss.map(i=>"<li>"+L[i][0]+"</li>").join("")+"</ul>":""}<button class="pri" onclick="rs(${k})">Recommencer</button></div>`;return}
+const [q,ok,w,h,e]=L[s.O[s.qi]],o=sh([ok,...w]);s.h=0;s.done=0;
+m.innerHTML=`<div class="mut">Question ${s.qi+1} / ${L.length} · ${f(s.sc)} / ${L.length} points · sans indice +1, avec indice +0,5</div><div class="bar"><i style="width:${s.qi/L.length*100}%"></i></div><div class="card"><h2>${q}</h2>${o.map((x,i)=>`<button class="opt" data-i="${i}">${x}</button>`).join("")}<button id="hb">💡 Indice (−0,5 pt)</button><p id="ht" class="mut"></p><div id="fb"></div></div>`;
+$("#hb").onclick=()=>{if(s.done||s.h)return;s.h=1;$("#ht").textContent=h};
+m.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(s.done)return;s.done=1;const g=o[b.dataset.i]==ok;if(g)s.sc+=s.h?.5:1;else s.miss.push(s.O[s.qi]);
+m.querySelectorAll(".opt").forEach(x=>{if(o[x.dataset.i]==ok)x.classList.add("ok");else if(x==b)x.classList.add("ko")});
+$("#fb").innerHTML=`<p><b>${g?(s.h?"Correct (+0,5).":"Correct (+1)."):"Raté (0)."}</b> ${e}</p><button class="pri" onclick="S[${k}].qi++;quiz(${k})">Suivant</button>`})}
+const C=[...D.map(([t,d])=>[t,d,"d"]),...F.map(([n,f,x])=>[n,f+"<br>"+x,"f"])];
+function cards(){const L=C.filter(c=>cf=="all"||c[2]==cf);if(ci>=L.length||ci<0)ci=0;const c=L[ci];
+$("#main").innerHTML=`<div class="chips">${[["all","Tout"],["d","Définitions"],["f","Formules"]].map(([k,l])=>`<button class="${cf==k?"on":""}" onclick="cf='${k}';ci=0;fl=0;cards()">${l}</button>`).join("")}<button onclick="C.sort(()=>Math.random()-.5);ci=0;fl=0;cards()">Mélanger</button></div><div class="mut">${ci+1} / ${L.length} · touche la carte pour la retourner</div><div class="fc" onclick="fl=!fl;cards()"><small>${fl?"Réponse":"Question"}</small><div>${fl?c[1]:(c[2]=="f"?"Formule : ":"Définir : ")+c[0]}</div></div><div class="row"><button onclick="ci--;fl=0;cards()">← Précédente</button><button onclick="ci++;fl=0;cards()">Suivante →</button></div>`}
+function defs(){$("#main").innerHTML=`<input placeholder="Rechercher un terme…" oninput="fd(this.value)"><div id="l"></div>`;fd("")}
+function fd(v){v=v.toLowerCase();$("#l").innerHTML=D.filter(([t,d])=>(t+d).toLowerCase().includes(v)).map(([t,d])=>`<div class="card"><b>${t}</b><br>${d}</div>`).join("")}
+function forms(){$("#main").innerHTML=F.map(([n,f,x])=>`<div class="card"><b>${n}</b><code>${f}</code><span class="mut">Ex. : ${x}</span></div>`).join("")}
+go();
+</script></body></html>
